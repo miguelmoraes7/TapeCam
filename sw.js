@@ -1,6 +1,6 @@
 /* Bump this name whenever the application files change. */
-const CACHE = 'tapecam-v3-borderless';
-const ASSETS = ['./', './index.html', './style.css', './camera.js', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
+const CACHE = 'tapecam-v4-logo';
+const ASSETS = ['./', './index.html', './style.css', './camera.js', './manifest.webmanifest', './icon-tapecam-180.png', './icon-tapecam-192.png', './icon-tapecam-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));
   // Wait for all open app windows to close before activating an update.
