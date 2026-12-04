@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#080808">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="description" content="Câmera para todos os momentos. Fisheye e estética MiniDV, sem marca-d'água.">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <title>TapeCam</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="app">
+
+    <header class="header">
+        <div class="brand">
+            <svg width="36" height="25" viewBox="0 0 36 25" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="4" width="32" height="17" rx="4"/>
+                <circle cx="11" cy="12.5" r="3"/>
+                <circle cx="25" cy="12.5" r="3"/>
+                <path d="M14 12.5H22"/>
+            </svg>
+            <h1>TapeCam</h1>
+        </div>
+        <span class="subtitle">MINIDV<br>CAMERA SYSTEM</span>
+    </header>
+
+    <section class="toolbar">
+        <button id="normal" class="active" aria-pressed="true">NORMAL</button>
+        <button id="fisheye" aria-pressed="false">FISHEYE</button>
+        <button id="ratio" aria-label="Formato do vídeo: 3 por 4">3:4</button>
+        <button id="settings" aria-label="Configurações" aria-controls="panel" aria-expanded="false">⚙</button>
+    </section>
+
+    <section id="panel" class="panel" hidden>
+        <label>Taxa de quadros
+            <select id="fps">
+                <option value="30">30 FPS</option>
+                <option value="60">60 FPS</option>
+            </select>
+        </label>
+        <label>
+            <input id="audio" type="checkbox" checked>
+            Gravar áudio
+        </label>
+        <label>Câmera / lente
+            <select id="device" aria-label="Câmera ou lente"><option value="">Automática</option></select>
+        </label>
+        <label>Fisheye <input id="distortion" aria-label="Intensidade do fisheye" type="range" min="0" max="1" step="0.01" value="0.6"></label>
+        <label>Vinheta <input id="vignette" aria-label="Intensidade da vinheta" type="range" min="0" max="1" step="0.01" value="0.35"></label>
+        <label>Cor MiniDV <input id="retro" aria-label="Intensidade da cor MiniDV" type="range" min="0" max="1" step="0.01" value="0.65"></label>
+        <p id="diagnostics">Ative a câmera para consultar os recursos do aparelho.</p>
+        <p>0,5× só fica disponível quando a câmera expõe esse zoom. Outras lentes podem aparecer na lista acima.</p>
+        <button id="power" disabled>DESLIGAR CÂMERA</button>
+    </section>
+
+    <section class="viewfinder" id="viewfinder">
+        <video id="camera" autoplay playsinline muted></video>
+        <canvas id="output" hidden></canvas>
+
+        <div class="hud">
+            <span id="recStatus">● STBY</span>
+            <span id="timer">00:00:00</span>
+            <span id="fpsStatus">-- FPS</span>
+        </div>
+
+        <i class="corner tl"></i>
+        <i class="corner tr"></i>
+        <i class="corner bl"></i>
+        <i class="corner br"></i>
+
+        <button id="startCamera" class="start-camera">
+            ATIVAR CÂMERA
+        </button>
+
+        <div class="hud-bottom">
+            <span>DV / NTSC</span>
+            <span id="lens">--</span>
+        </div>
+    </section>
+
+    <div class="lens-presets"><button id="ultrawide" disabled>0,5×</button><button id="one" disabled>1×</button></div>
+    <section class="zoom-controls" aria-label="Zoom">
+        <button id="wide" disabled aria-label="Diminuir zoom, segure para continuar">W</button>
+        <input type="range" id="zoom" aria-label="Zoom digital" min="1" max="20" step="0.01" value="1" disabled>
+        <button id="tele" disabled aria-label="Aumentar zoom, segure para continuar">T</button>
+    </section>
+
+    <div id="zoomValue">1.0×</div>
+
+    <section class="capture-controls">
+        <button id="gallery" class="utility" aria-label="Último vídeo" disabled>▷</button>
+
+        <button id="record" class="record" aria-label="Gravar vídeo" disabled>
+            <span></span>
+        </button>
+
+        <button id="flip" class="utility" aria-label="Trocar câmera" disabled>↻</button>
+    </section>
+
+    <section id="clip" hidden>
+        <video id="playback" controls playsinline></video>
+        <a id="download">SALVAR VÍDEO</a>
+        <button id="share" hidden>COMPARTILHAR / SALVAR</button>
+        <p class="clip-note">Salve antes de fechar ou atualizar. O último vídeo fica apenas nesta sessão.</p>
+    </section>
+
+    <p id="status" role="status">Câmera desligada</p>
+
+    <footer>EVERYDAY LIFE. OLD-SCHOOL LENS.</footer>
+
+</main>
+
+<script src="camera.js"></script>
+</body>
+</html>
